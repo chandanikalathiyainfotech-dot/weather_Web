@@ -102,7 +102,6 @@ function Example() {
                 </Suspense>
             )}
 
-
             <>
                 <button
                     onClick={() => {
