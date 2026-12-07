@@ -25,26 +25,26 @@ function Weather({ search, variant }) {
     const dispatch = useDispatch();
     const weatherdata = useSelector(state => state.weather);
 
-    const current  = weatherdata?.data?.current;
+    const current = weatherdata?.data?.current;
     const forecast = weatherdata?.data?.forecast?.forecastday;
-    const today    = forecast?.[0];
+    const today = forecast?.[0];
 
     function windconvertor(selectwind, value_kmh) {
         switch (selectwind) {
-            case 'km/h':   return value_kmh;
-            case 'm/s':    return value_kmh / 3.6;
-            case 'knots':  return value_kmh / 1.852;
-            default:       return value_kmh;
+            case 'km/h': return value_kmh;
+            case 'm/s': return value_kmh / 3.6;
+            case 'knots': return value_kmh / 1.852;
+            default: return value_kmh;
         }
     }
 
     function pressureConvetor(selectpre, value_in) {
         switch (selectpre) {
             case 'Inches': return value_in;
-            case 'mm':     return value_in * 25.4;
-            case 'kPa':    return value_in * 3.38639;
-            case 'hPa':    return value_in * 33.86389;
-            default:       return value_in;
+            case 'mm': return value_in * 25.4;
+            case 'kPa': return value_in * 3.38639;
+            case 'hPa': return value_in * 33.86389;
+            default: return value_in;
         }
     }
 
@@ -63,11 +63,11 @@ function Weather({ search, variant }) {
         try {
             setWindspeed(windconvertor(variant?.windspeed, current?.wind_kph));
             setPressure(pressureConvetor(variant?.pressurre, today?.hour?.[0]?.pressure_in));
-        } catch (e) {}
+        } catch (e) { }
     }, [current, today, variant?.windspeed, variant?.pressurre]);
 
     const precip = precipConverter(variant?.precipitation, current?.precip_mm, current?.precip_in);
-    const vis    = visConverter(variant?.distance, current?.vis_km, current?.vis_miles);
+    const vis = visConverter(variant?.distance, current?.vis_km, current?.vis_miles);
 
     useEffect(() => {
         if (search && search.trim()) {
@@ -82,12 +82,12 @@ function Weather({ search, variant }) {
     const fetchIpLocation = async () => {
         if (search && search.trim()) return;
         try {
-            const res  = await fetch("https://ipwho.is/");
+            const res = await fetch("https://ipwho.is/");
             const data = await res.json();
             if (data.success && data.latitude && data.longitude) {
                 setCoords(prev => prev ? prev : { latitude: data.latitude, longitude: data.longitude });
             }
-        } catch (e) {}
+        } catch (e) { }
     };
 
     const requestGpsLocation = () => {
@@ -95,7 +95,7 @@ function Weather({ search, variant }) {
         if (!navigator.geolocation) return;
         navigator.geolocation.getCurrentPosition(
             (pos) => setCoords({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
-            () => {},
+            () => { },
             { enableHighAccuracy: false, timeout: 10000 }
         );
     };
@@ -110,49 +110,49 @@ function Weather({ search, variant }) {
     // ── Framer Motion variants ──────────────────────────────────────────────
     const fadeUp = {
         hidden: { opacity: 0, y: 28 },
-        show:   { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } }
+        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } }
     };
     const slideLeft = {
         hidden: { opacity: 0, x: -40 },
-        show:   { opacity: 1, x: 0, transition: { duration: 0.55, ease: 'easeOut' } }
+        show: { opacity: 1, x: 0, transition: { duration: 0.55, ease: 'easeOut' } }
     };
     const slideRight = {
         hidden: { opacity: 0, x: 50 },
-        show:   { opacity: 1, x: 0, transition: { duration: 0.55, ease: 'easeOut' } }
+        show: { opacity: 1, x: 0, transition: { duration: 0.55, ease: 'easeOut' } }
     };
     const scaleIn = {
         hidden: { opacity: 0, scale: 0.65 },
-        show:   { opacity: 1, scale: 1, transition: { duration: 0.6, type: 'spring', stiffness: 130 } }
+        show: { opacity: 1, scale: 1, transition: { duration: 0.6, type: 'spring', stiffness: 130 } }
     };
     const stagger = {
         hidden: {},
-        show:   { transition: { staggerChildren: 0.09 } }
+        show: { transition: { staggerChildren: 0.09 } }
     };
     // ────────────────────────────────────────────────────────────────────────
 
-    const cityKey       = weatherdata?.data?.location?.name || 'default';
-    const condText      = current?.condition?.text || '';
-    const condIcon      = current?.condition?.icon || '';
-    const isCurrentDay  = current?.is_day !== undefined ? current.is_day === 1 : true;
+    const cityKey = weatherdata?.data?.location?.name || 'default';
+    const condText = current?.condition?.text || '';
+    const condIcon = current?.condition?.icon || '';
+    const isCurrentDay = current?.is_day !== undefined ? current.is_day === 1 : true;
     const { image: heroImage } = getWeatherImage(condText, condIcon, isCurrentDay);
 
     const airStats = [
-        { icon: <FaTemperatureFull className="air-icone" />, label: 'Real Feel',     value: current?.feelslike_c, dot: true },
-        { icon: <FaWind className="air-icone" />,            label: 'Wind',          value: Math.round((windspeed ?? 0) * 100) / 100 + (variant?.windspeed || '') },
-        { icon: <IoWater className="air-icone" />,           label: 'Precipitation', value: precip.value + precip.label },
-        { icon: <FaSun className="air-icone" />,             label: 'UV Index',      value: current?.uv },
+        { icon: <FaTemperatureFull className="air-icone" />, label: 'Real Feel', value: current?.feelslike_c, dot: true },
+        { icon: <FaWind className="air-icone" />, label: 'Wind', value: Math.round((windspeed ?? 0) * 100) / 100 + (variant?.windspeed || '') },
+        { icon: <IoWater className="air-icone" />, label: 'Precipitation', value: precip.value + precip.label },
+        { icon: <FaSun className="air-icone" />, label: 'UV Index', value: current?.uv },
     ];
 
     const modalStats = [
-        { icon: <FaTemperatureFull className="air-icone" />, label: 'Real Feel',     value: current?.feelslike_c, dot: true },
-        { icon: <FaWind className="air-icone" />,            label: 'Wind',          value: Math.round((windspeed ?? 0) * 100) / 100 + (variant?.windspeed || '') },
-        { icon: <IoWater className="air-icone" />,           label: 'Precipitation', value: precip.value + precip.label },
-        { icon: <FaSun className="air-icone" />,             label: 'UV Index',      value: current?.uv },
-        { icon: <BiDroplet className="air-icone" />,         label: 'Humidity',      value: (current?.humidity ?? '--') + '%' },
-        { icon: <MdVisibility className="air-icone" />,      label: 'Visibility',    value: vis.value + vis.label },
-        { icon: <PiGaugeFill className="air-icone" />,       label: 'Pressure',      value: Math.round((pressure ?? 0) * 100) / 100 + (variant?.pressurre || '') },
-        { icon: <FaCloudSun className="air-icone" />,        label: 'Sunrise',       value: today?.astro?.sunrise },
-        { icon: <FaCloudSun className="air-icone" />,        label: 'Sunset',        value: today?.astro?.sunset },
+        { icon: <FaTemperatureFull className="air-icone" />, label: 'Real Feel', value: current?.feelslike_c, dot: true },
+        { icon: <FaWind className="air-icone" />, label: 'Wind', value: Math.round((windspeed ?? 0) * 100) / 100 + (variant?.windspeed || '') },
+        { icon: <IoWater className="air-icone" />, label: 'Precipitation', value: precip.value + precip.label },
+        { icon: <FaSun className="air-icone" />, label: 'UV Index', value: current?.uv },
+        { icon: <BiDroplet className="air-icone" />, label: 'Humidity', value: (current?.humidity ?? '--') + '%' },
+        { icon: <MdVisibility className="air-icone" />, label: 'Visibility', value: vis.value + vis.label },
+        { icon: <PiGaugeFill className="air-icone" />, label: 'Pressure', value: Math.round((pressure ?? 0) * 100) / 100 + (variant?.pressurre || '') },
+        { icon: <FaCloudSun className="air-icone" />, label: 'Sunrise', value: today?.astro?.sunrise },
+        { icon: <FaCloudSun className="air-icone" />, label: 'Sunset', value: today?.astro?.sunset },
     ];
 
     return (
@@ -202,14 +202,14 @@ function Weather({ search, variant }) {
                             <motion.div
                                 variants={scaleIn}
                                 animate={{
-                                    y:      [0, -14, 0],
+                                    y: [0, -14, 0],
                                     rotate: [0, 4, -4, 0],
                                 }}
                                 transition={{
-                                    y:      { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
-                                    rotate: { duration: 6,   repeat: Infinity, ease: 'easeInOut' },
+                                    y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
+                                    rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
                                     opacity: { duration: 0.6 },
-                                    scale:   { duration: 0.6, type: 'spring' },
+                                    scale: { duration: 0.6, type: 'spring' },
                                 }}
                             >
                                 <img
@@ -257,9 +257,9 @@ function Weather({ search, variant }) {
                                     {today?.hour?.map((v, index) => {
                                         const date = new Date(v.time_epoch * 1000);
                                         const time = date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
-                                        const cond   = v?.condition?.text || "";
-                                        const icon   = v?.condition?.icon || "";
-                                        const dayHr  = v?.is_day !== undefined ? v.is_day === 1 : !icon.toLowerCase().includes('/night/');
+                                        const cond = v?.condition?.text || "";
+                                        const icon = v?.condition?.icon || "";
+                                        const dayHr = v?.is_day !== undefined ? v.is_day === 1 : !icon.toLowerCase().includes('/night/');
                                         const { image, classname } = getWeatherImage(cond, icon, dayHr);
 
                                         return (
@@ -342,8 +342,8 @@ function Weather({ search, variant }) {
                                     <motion.div
                                         className="w-full max-w-lg bg-[#202B3B] rounded-2xl p-5 sm:p-6 text-white relative"
                                         initial={{ scale: 0.75, opacity: 0, y: 50 }}
-                                        animate={{ scale: 1,    opacity: 1, y: 0 }}
-                                        exit={{    scale: 0.75, opacity: 0, y: 50 }}
+                                        animate={{ scale: 1, opacity: 1, y: 0 }}
+                                        exit={{ scale: 0.75, opacity: 0, y: 50 }}
                                         transition={{ type: 'spring', stiffness: 220, damping: 22 }}
                                         onClick={e => e.stopPropagation()}
                                     >
@@ -396,7 +396,7 @@ function Weather({ search, variant }) {
                                     const cond = v?.day?.condition?.text || "";
                                     const icon = v?.day?.condition?.icon || "";
                                     const { image, classname } = getWeatherImage(cond, icon, true);
-                                    const date    = new Date(v.date + "T12:00:00");
+                                    const date = new Date(v.date + "T12:00:00");
                                     const dayName = index === 0 ? "Today" : date.toLocaleDateString("en-US", { weekday: "short" });
 
                                     return (

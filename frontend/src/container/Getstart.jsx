@@ -151,7 +151,7 @@ function Getstart() {
                         Real-time weather forecasts, air quality, and alerts — all in one place.
                     </p>
 
-                    {/*  button */}
+                    {/* button */}
                     <button
                         className="hidden sm:flex items-center gap-2 bg-secondary text-white px-8 py-3 rounded-3xl 
                         text-lg font-semibold mt-10 hover:opacity-90 transition-opacity"
